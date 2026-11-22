@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Eda's World ♡ | The Ultimate Birthday Experience</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Particles Canvas (Hearts, Sparkles, Petals) -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- ========================================================
+       1. GRAND OPENING ENTRANCE (CURTAINS & PORTAL)
+       ======================================================== -->
+  <div class="curtain-stage" id="curtainStage">
+    <div class="curtain-panel curtain-left" id="curtainLeft">
+      <div class="curtain-fabric"></div>
+      <div class="curtain-tassel"></div>
+    </div>
+    <div class="curtain-panel curtain-right" id="curtainRight">
+      <div class="curtain-fabric"></div>
+      <div class="curtain-tassel"></div>
+    </div>
+
+    <div class="curtain-content" id="curtainContent">
+      <div class="entrance-badge">
+        <span class="sparkle-icon">✨</span>
+        <span>A Special Birthday Experience</span>
+        <span class="sparkle-icon">✨</span>
+      </div>
+      
+      <div class="crown-icon">👑</div>
+      <h1 class="entrance-title">EDA'S WORLD</h1>
+      <p class="entrance-subtitle">A little universe crafted with love, memories & adoration ♡</p>
+      
+      <div class="entrance-photo-preview">
+        <img src="images/eda/eda-cover.jpg" alt="Eda">
+        <div class="entrance-photo-ring"></div>
+      </div>
+
+      <button class="enter-world-btn" id="enterWorldBtn">
+        <span class="btn-text">ENTER EDA'S WORLD ♡</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <p class="entrance-hint">Tap above to unlock your birthday surprise ✨</p>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       2. TOP NAVIGATION HEADER
+       ========================================================================== -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="#home" class="brand-logo">
+        <span class="crown-icon">👑</span>
+        Eda's World <span>♡</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#magazine" class="nav-link">Magazine</a></li>
+          <li><a href="#memories" class="nav-link">Memories</a></li>
+          <li><a href="#gallery" class="nav-link">Gallery</a></li>
+          <li><a href="#art" class="nav-link">Her Art ♡</a></li>
+          <li><a href="#letters" class="nav-link">Letters</a></li>
+          <li><a href="#chat" class="nav-link">Chat</a></li>
+          <li><a href="#reasons" class="nav-link">Reasons</a></li>
+          <li><a href="#surprise" class="nav-link">Surprise</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Background Music & SFX Toggle -->
+        <button id="musicToggleBtn" class="music-toggle-btn" title="Toggle Soft Melody & Ambient Sound">
+          <span id="musicIcon">🎵</span>
+        </button>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       3. BIRTHDAY HOMEPAGE / HERO SECTION
+       ========================================================================== -->
+  <section id="home" class="hero-section">
+    <div class="hero-backdrop"></div>
+    <div class="hero-moon"></div>
+
+    <div class="hero-stage">
+      <!-- Left: Polaroid with washi tape & note -->
+      <div class="hero-left-col">
+        <div class="polaroid-hero" id="heroPolaroid">
+          <div class="washi-tape-pink"></div>
+          <img src="images/eda/eda-cover.jpg" alt="Eda Best Portrait" id="heroPhoto">
+          <div class="caption">To my bestie... Eda ♡</div>
+        </div>
+        <div class="sticky-note-left">
+          Made with love,<br>just for you ♡
+        </div>
+      </div>
+
+      <!-- Center: Neon script typography & CTA button -->
+      <div class="hero-center-col">
+        <div class="neon-crown">👑</div>
+        <h1 class="neon-title">
+          Happy Birthday,<br>
+          <span class="name-highlight">Eda! ♡</span>
+        </h1>
+        <p class="hero-subtitle">A little world made just for you...</p>
+        
+        <a href="#magazine" class="hero-cta-btn">
+          <span>ENTER THE EDA EDIT ♡</span>
+          <span>➔</span>
+        </a>
+
+        <div class="hero-tagline-bottom">
+          "Because you deserve all the happiness in the world ♡"
+        </div>
+      </div>
+
+      <!-- Right: Checklist Note & Accents -->
+      <div class="hero-right-col">
+        <div class="hero-checklist-card">
+          <div class="clip-gold"></div>
+          <div class="checklist-title">The Bugu Checklist ♡</div>
+          <ul class="checklist-items" id="heroChecklist">
+            <!-- Populated from config -->
+          </ul>
+        </div>
+        <div class="sticky-note-left" style="transform: rotate(-3deg); background: #fde7ec;">
+          Stay Happy Always ♡
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Accessories Table (Cake, Books, Quotes) -->
+    <div class="hero-bottom-table">
+      <div class="table-item">
+        <div class="cake-mini-icon">🎂</div>
+        <div class="cake-mini-info">
+          <h4>Birthday Edition</h4>
+          <p>Bugu ♡</p>
+        </div>
+      </div>
+
+      <div class="table-item">
+        <div class="books-mini-stack">
+          <div class="book-spine" style="background:#5a0c28;">GOOD VIBES</div>
+          <div class="book-spine" style="background:#3d0719;">DREAM BIG</div>
+          <div class="book-spine" style="background:#7d1238;">STAY HAPPY ♡</div>
+        </div>
+      </div>
+
+      <div class="table-item">
+        <p style="font-family: var(--font-hand); font-size: 20px; color: var(--gold);">
+          "You're not just a friend, you're family ♡"
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4. THE INTERACTIVE 3D DIGITAL MAGAZINE ("THE EDA EDIT")
+       ========================================================================== -->
+  <section id="magazine" class="magazine-section">
+    <div class="section-header">
+      <span class="section-tag">Interactive 3D Flipbook</span>
+      <h2 class="section-title">THE EDA EDIT — <span>A Magazine Just For You ♡</span></h2>
+      <p class="section-subtitle">Turn the pages one by one to read your personal birthday edition.</p>
+    </div>
+
+    <div class="magazine-wrapper">
+      <!-- Toolbar -->
+      <div class="magazine-toolbar">
+        <div class="magazine-counter" id="magPageIndicator">Page 1 / 15</div>
+        
+        <select id="magTocSelect" class="magazine-toc-select" title="Jump to page">
+          <option value="0">Page 1: Front Cover</option>
+          <option value="1">Page 2: Table of Contents</option>
+          <option value="2">Page 3: The Main Character</option>
+          <option value="3">Page 4: Photo Diary</option>
+          <option value="4">Page 5: Little Things About You</option>
+          <option value="5">Page 6: Our Little Memories</option>
+          <option value="6">Page 7: 100 Reasons Prelude</option>
+          <option value="7">Page 8: A Letter From Me</option>
+          <option value="8">Page 9: Editorial Lookbook</option>
+          <option value="9">Page 10: The Fun Edition</option>
+          <option value="10">Page 11: Wishes For You</option>
+          <option value="11">Page 12: Her Art (Drawing Spread)</option>
+          <option value="12">Page 13: Her Art (Lily Appreciation)</option>
+          <option value="13">Page 14: Special Surprise</option>
+          <option value="14">Page 15: Back Cover</option>
+        </select>
+
+        <button id="magFullscreenBtn" class="wheel-btn" style="padding: 6px 16px; font-size: 13px;">⛶ Fullscreen</button>
+      </div>
+
+      <!-- 3D Flipbook Container -->
+      <div class="magazine-viewport" id="magazineViewport">
+        <div class="flipbook-spread" id="flipbookSpread">
+          <!-- Left Page (for Desktop 2-page view) -->
+          <div class="magazine-page page-left" id="magPageLeft">
+            <!-- Dynamic Page Content -->
+          </div>
+          <!-- Right Page (or Single Page for Mobile) -->
+          <div class="magazine-page page-right" id="magPageRight">
+            <!-- Dynamic Page Content -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <div class="magazine-nav-bar">
+        <button id="magPrevBtn" class="mag-btn" disabled>
+          <span>❮</span>
+          <span>Previous Page</span>
+        </button>
+        <button id="magNextBtn" class="mag-btn">
+          <span>Next Page</span>
+          <span>❯</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5. 3D CIRCULAR MEMORY WHEEL
+       ========================================================================== -->
+  <section id="memories" class="memory-wheel-section">
+    <div class="section-header">
+      <span class="section-tag">Interactive Orbit</span>
+      <h2 class="section-title">The Circular <span>Memory Wheel ♡</span></h2>
+      <p class="section-subtitle">Watch your memories orbit in smooth 3D space. Tap any photo to expand!</p>
+    </div>
+
+    <div class="wheel-container" id="wheelContainer">
+      <div class="wheel-center-heart" id="wheelHeartBtn" title="Click to rotate faster!">💖</div>
+      <div class="wheel-orbit" id="wheelOrbit">
+        <!-- Populated dynamically via app.js -->
+      </div>
+    </div>
+
+    <div class="wheel-controls">
+      <button id="wheelPrevBtn" class="wheel-btn">❮ Rotate Left</button>
+      <button id="wheelAutoBtn" class="wheel-btn">⏸ Pause Orbit</button>
+      <button id="wheelNextBtn" class="wheel-btn">Rotate Right ❯</button>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       6. POLAROID MEMORY SCRAPBOOK WALL
+       ========================================================================== -->
+  <section class="polaroid-wall-section">
+    <div class="section-header">
+      <span class="section-tag">Vintage Scrapbook</span>
+      <h2 class="section-title">Polaroid <span>Memory Wall ♡</span></h2>
+      <p class="section-subtitle">Real moments, candid smiles, and handmade memories pinned with care.</p>
+    </div>
+
+    <div class="corkboard-frame">
+      <div class="polaroid-grid" id="polaroidWallGrid">
+        <!-- Populated dynamically via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       7. SPECIAL ART SECTION — "THE ARTIST BEHIND THE MAGIC ♡"
+       ========================================================================== -->
+  <section id="art" class="art-section">
+    <!-- Lily flower decorative accents -->
+    <img src="images/decorations/lily-close.jpg" alt="Lily Floral Decor" class="lily-botanical-decor lily-decor-left">
+    <img src="images/decorations/lily-garden.jpg" alt="Lily Flower Garden" class="lily-botanical-decor lily-decor-right">
+
+    <div class="art-container">
+      <div class="section-header">
+        <span class="section-tag">Dedicated Exhibition</span>
+        <h2 class="section-title">The Artist Behind <span>the Magic ♡</span></h2>
+        <p class="section-subtitle">"Your creativity deserves its own little place in my world."</p>
+      </div>
+
+      <!-- Featured Masterpiece at Top -->
+      <div class="featured-art-card">
+        <div class="featured-art-frame" id="featuredArtFrame">
+          <img src="images/art/eda-drawing-moon-house.jpg" alt="The Moonlit Mushroom Haven Drawing" id="featuredArtImg">
+        </div>
+        <div class="featured-art-details">
+          <span class="art-badge">Featured Drawing · Vol. 01</span>
+          <h3 class="featured-art-title">The Moonlit Mushroom Haven</h3>
+          <div class="art-date">Original Sketch by Eda · Pen on Paper</div>
+          <p class="art-caption">
+            An intricate, imaginative fairytale home drawn inside a crescent moon. With a cozy arched doorway, 
+            a vine-wrapped window, mushroom towers, a tiny snail friend, and a little cat sitting safely on top of the world.
+          </p>
+          <div class="art-quote">
+            "Every single line you draw has a little spark of your soul in it."
+          </div>
+        </div>
+      </div>
+
+      <!-- Pinterest-Inspired Scrapbook Gallery for All Drawings -->
+      <div class="art-scrapbook-grid" id="artScrapbookGrid">
+        <!-- Populated dynamically via app.js -->
+      </div>
+
+      <!-- Special Artist Appreciation Letter Banner with Lilies -->
+      <div class="art-appreciation-box">
+        <div class="appreciation-flower">🌷✨</div>
+        <p class="art-appreciation-text">
+          "One of my favourite things is seeing the world through your art. Every drawing has a little piece 
+          of your creativity in it, and I genuinely love the things you create. Never stop drawing, Eda. 
+          Your artwork deserves to be appreciated. ♡"
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       8. BIRTHDAY PHOTO GALLERY
+       ========================================================================== -->
+  <section id="gallery" class="gallery-section">
+    <div class="section-header">
+      <span class="section-tag">High Definition</span>
+      <h2 class="section-title">The Birthday <span>Photo Gallery ♡</span></h2>
+      <p class="section-subtitle">A curated collection of your best portraits, aesthetic outfits, and iconic moments.</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="gallery-filter-tabs">
+      <button class="filter-btn active" data-filter="all">All Photos</button>
+      <button class="filter-btn" data-filter="portraits">Portraits</button>
+      <button class="filter-btn" data-filter="fits">Outfits & Aesthetics</button>
+      <button class="filter-btn" data-filter="candid">Candid & Cute</button>
+    </div>
+
+    <!-- Masonry Photo Gallery -->
+    <div class="masonry-gallery" id="masonryGallery">
+      <!-- Populated dynamically via app.js -->
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       9. PERSONAL LETTER EXPERIENCE (3D UNWRAPPING ENVELOPE)
+       ========================================================================== -->
+  <section id="letters" class="letter-section">
+    <div class="section-header">
+      <span class="section-tag">From My Heart</span>
+      <h2 class="section-title">A Letter <span>Just For You ♡</span></h2>
+      <p class="section-subtitle">Tap the sealed wax envelope to read what I've been wanting to tell you.</p>
+    </div>
+
+    <div class="envelope-wrapper">
+      <div class="letter-prompt">"Someone has something to tell you..."</div>
+
+      <!-- Interactive Sealed Envelope -->
+      <div class="envelope-card" id="envelopeCard">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal-btn" id="waxSealBtn">E ♡</div>
+      </div>
+
+      <!-- The Unfolded Letter Paper -->
+      <div class="unfolded-letter" id="unfoldedLetter">
+        <h3 class="letter-salutation" id="letterSalutation">To My Dearest Eda (Bugu) ♡</h3>
+        <div class="letter-body" id="letterBody">
+          <!-- Injected from config.js -->
+        </div>
+        <div class="letter-closing">
+          <p id="letterClosing">With all my fondness,</p>
+          <div class="letter-sig" id="letterSignature">Always your bestie ♡</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       10. SMARTPHONE CHAT EXPERIENCE (LATE NIGHT TEXTS)
+       ========================================================================== -->
+  <section id="chat" class="chat-section">
+    <div class="section-header">
+      <span class="section-tag">Late Night Texts</span>
+      <h2 class="section-title">Chatting with <span>Bugu ♡</span></h2>
+      <p class="section-subtitle">The conversations, inside jokes, and sweet memories we share.</p>
+    </div>
+
+    <div class="phone-mockup">
+      <div class="phone-notch"></div>
+      
+      <div class="phone-header">
+        <img src="images/eda/eda-cover.jpg" alt="Bugu Avatar" class="phone-avatar">
+        <div class="phone-contact-info">
+          <h4 id="chatContactName">Bugu ♡</h4>
+          <span id="chatContactStatus">online · typing...</span>
+        </div>
+      </div>
+
+      <div class="phone-messages-area" id="phoneMessagesArea">
+        <!-- Messages injected dynamically with typing effect -->
+      </div>
+
+      <div class="phone-footer">
+        <div class="phone-input-fake">Send Bugu a birthday hug... 💖</div>
+        <button class="phone-send-btn" id="chatHeartSendBtn">💖</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       11. 100 LITTLE REASONS WHY YOU ARE SPECIAL
+       ========================================================================== -->
+  <section id="reasons" class="reasons-section">
+    <div class="reasons-container">
+      <div class="section-header">
+        <span class="section-tag">Deeply Appreciated</span>
+        <h2 class="section-title">100 LITTLE REASONS <span>YOU ARE SO SPECIAL ♡</span></h2>
+        <p class="section-subtitle">Every card holds a heartfelt secret reason why you are one-of-a-kind. Tap each card to reveal!</p>
+      </div>
+
+      <!-- Controls & Progress Tracker -->
+      <div class="reasons-controls">
+        <div class="reasons-progress-bar">
+          <span id="reasonsProgressCount">0 / 100 Unlocked</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="reasonsProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="reasons-btns">
+          <button id="revealRandomBtn" class="reason-tool-btn">✨ Reveal A Secret Reason</button>
+          <button id="revealAllBtn" class="reason-tool-btn">💖 Reveal All</button>
+          <button id="hideAllBtn" class="reason-tool-btn">🔒 Hide All</button>
+          <input type="text" id="reasonsSearchInput" class="reasons-search-input" placeholder="Search reasons...">
+        </div>
+      </div>
+
+      <!-- 100 Cards Grid -->
+      <div class="reasons-grid" id="reasonsGrid">
+        <!-- 100 interactive 3D flip cards injected via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       12. FINAL BIRTHDAY SURPRISE (CAKE & WISH REVEAL)
+       ========================================================================== -->
+  <section id="surprise" class="surprise-section">
+    <div class="surprise-container">
+      <div class="section-header">
+        <span class="section-tag">Make A Wish</span>
+        <h2 class="section-title">One Last Surprise, <span>Bugu ♡</span></h2>
+        <p class="section-subtitle" id="surpriseSubheading">Make a heartfelt wish and blow out the birthday candles!</p>
+      </div>
+
+      <div class="cake-wrapper">
+        <!-- SVG Birthday Cake with Animated Candles -->
+        <svg class="birthday-cake-svg" viewBox="0 0 300 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Plate -->
+          <ellipse cx="150" cy="220" rx="140" ry="18" fill="#e0a8b9" opacity="0.6"/>
+          <ellipse cx="150" cy="216" rx="130" ry="15" fill="#fdf5f0"/>
+          
+          <!-- Cake Base Tier -->
+          <path d="M40 160 C40 185 260 185 260 160 L260 210 C260 235 40 235 40 210 Z" fill="#7d1238"/>
+          <ellipse cx="150" cy="160" rx="110" ry="25" fill="#fbdde4"/>
+          <path d="M40 160 C70 175 100 160 130 175 C160 160 190 175 220 160 C240 170 260 160 260 160" stroke="#f3c77a" stroke-width="4" fill="none"/>
+          
+          <!-- Cake Top Tier -->
+          <path d="M70 110 C70 130 230 130 230 110 L230 155 C230 175 70 175 70 155 Z" fill="#9b133e"/>
+          <ellipse cx="150" cy="110" rx="80" ry="20" fill="#fff5ee"/>
+          
+          <!-- Frosting Drips -->
+          <path d="M70 110 C85 125 95 115 105 125 C115 115 130 130 145 115 C160 130 175 115 190 125 C205 115 220 125 230 110" stroke="#fbdde4" stroke-width="8" stroke-linecap="round" fill="none"/>
+
+          <!-- Cake Badge text: "Bugu ♡" -->
+          <rect x="110" y="130" width="80" height="26" rx="13" fill="#fdf5f0" stroke="#f3c77a" stroke-width="2"/>
+          <text x="150" y="148" font-family="'Dancing Script', cursive" font-size="16" font-weight="700" fill="#7d1238" text-anchor="middle">Bugu ♡</text>
+
+          <!-- 3 Candles -->
+          <!-- Candle 1 -->
+          <rect x="110" y="70" width="8" height="40" rx="3" fill="#ffd700"/>
+          <ellipse class="candle-flame" id="flame1" cx="114" cy="62" rx="6" ry="10" fill="#ff4d4d"/>
+          <ellipse class="candle-flame" cx="114" cy="64" rx="3" ry="6" fill="#fff799"/>
+
+          <!-- Candle 2 (Center) -->
+          <rect x="146" y="60" width="8" height="50" rx="3" fill="#ff69b4"/>
+          <ellipse class="candle-flame" id="flame2" cx="150" cy="52" rx="7" ry="12" fill="#ff4d4d"/>
+          <ellipse class="candle-flame" cx="150" cy="54" rx="4" ry="7" fill="#fff799"/>
+
+          <!-- Candle 3 -->
+          <rect x="182" y="70" width="8" height="40" rx="3" fill="#ffd700"/>
+          <ellipse class="candle-flame" id="flame3" cx="186" cy="62" rx="6" ry="10" fill="#ff4d4d"/>
+          <ellipse class="candle-flame" cx="186" cy="64" rx="3" ry="6" fill="#fff799"/>
+        </svg>
+      </div>
+
+      <button id="blowCandlesBtn" class="blow-candles-btn">
+        <span>🌬️ Blow Out The Candles!</span>
+      </button>
+
+      <!-- Interactive Surprise Gift Box -->
+      <div class="gift-box-wrapper" id="giftBoxWrapper" style="display:none;">
+        <div class="gift-box-icon">🎁</div>
+        <p style="font-family: var(--font-hand); font-size: 22px; color: var(--gold); margin-top: 10px;">
+          Tap the gift to open your card!
+        </p>
+      </div>
+
+      <!-- Final Birthday Message Card -->
+      <div class="final-surprise-card" id="finalSurpriseCard">
+        <h3 class="final-card-title">Happy Birthday, Eda (Bugu) ♡</h3>
+        <p class="final-card-message" id="finalSurpriseMessage">
+          Thank you for existing, for being my friend, and for bringing so much light into my world. 
+          May this year be your happiest chapter yet. Happy Birthday, bestie! ♡
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       13. FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <p class="footer-text">"Some friendships are written in the stars... and this one is forever." ♡</p>
+    <p class="footer-copy">Crafted with endless love for Eda (Bugu) · Birthday Edition</p>
+  </footer>
+
+  <!-- ==========================================================================
+       14. UNIVERSAL FULLSCREEN LIGHTBOX
+       ========================================================================== -->
+  <div id="universalLightbox">
+    <button class="lightbox-close-btn" id="lightboxCloseBtn">✕</button>
+    <button class="lightbox-nav-btn lightbox-prev" id="lightboxPrevBtn">❮</button>
+    <button class="lightbox-nav-btn lightbox-next" id="lightboxNextBtn">❯</button>
+    
+    <div class="lightbox-content">
+      <img src="" alt="Enlarged View" class="lightbox-img" id="lightboxImg">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- Audio Element (for replaceable mp3 in audio/ folder) -->
+  <audio id="bgMusicPlayer" loop preload="none">
+    <source src="audio/birthday-song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
