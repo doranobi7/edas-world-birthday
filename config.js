@@ -4,6 +4,15 @@
  */
 
 window.EDA_CONFIG = {
+  // ============================================================
+  // PASSWORD & INTRO SETTINGS
+  // Change the passcode below to whatever you want Eda to enter.
+  // Set devBypass to true to skip the intro during development.
+  // ============================================================
+  passcode: "0000",          // Placeholder — change this to your chosen password
+  devBypass: false,           // Set to true to skip intro screens during development
+  introPhoto: "images/eda/eda-blue-hoodie-2.jpg",  // Photo shown on intro screens
+
   // Personal Info
   name: "Eda",
   nickname: "Bugu",

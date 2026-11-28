@@ -280,6 +280,203 @@
   }
 
   /* ==========================================================================
+     0. SURPRISE INTRODUCTION & PASSWORD CONTROLLER
+     ========================================================================== */
+  const introOverlay = document.getElementById('introOverlay');
+  const introScreens = {
+    1: document.getElementById('introScreen1'),
+    2: document.getElementById('introScreen2'),
+    3: document.getElementById('introScreen3'),
+    4: document.getElementById('introScreen4'),
+    5: document.getElementById('introScreen5')
+  };
+
+  const introYesBtn = document.getElementById('introYesBtn');
+  const introNoBtn = document.getElementById('introNoBtn');
+  const introGoBackBtn = document.getElementById('introGoBackBtn');
+  const introRetryBtn = document.getElementById('introRetryBtn');
+
+  const passwordDotsDisplay = document.getElementById('passwordDotsDisplay');
+  const keypadBtns = document.querySelectorAll('.keypad-btn');
+  const keypadBackspace = document.getElementById('keypadBackspace');
+  const keypadClear = document.getElementById('keypadClear');
+  const keypadSubmit = document.getElementById('keypadSubmit');
+
+  const introPhoto1 = document.getElementById('introPhoto1');
+  const introPhoto3 = document.getElementById('introPhoto3');
+
+  let enteredCode = '';
+  const targetPasscode = String(CONFIG.passcode || '0000');
+  const codeLength = Math.max(4, targetPasscode.length);
+
+  // Set custom intro photo from config if defined
+  if (CONFIG.introPhoto) {
+    if (introPhoto1) introPhoto1.src = CONFIG.introPhoto;
+    if (introPhoto3) introPhoto3.src = CONFIG.introPhoto;
+  }
+
+  function showIntroScreen(num) {
+    Object.keys(introScreens).forEach(k => {
+      if (introScreens[k]) {
+        introScreens[k].classList.remove('active');
+      }
+    });
+    if (introScreens[num]) {
+      introScreens[num].classList.add('active');
+    }
+  }
+
+  function updateDots() {
+    if (!passwordDotsDisplay) return;
+    let html = '';
+    for (let i = 0; i < codeLength; i++) {
+      const isFilled = i < enteredCode.length;
+      html += `<div class="pwd-dot ${isFilled ? 'filled' : ''}"></div>`;
+    }
+    passwordDotsDisplay.innerHTML = html;
+  }
+
+  function checkPassword() {
+    if (enteredCode === targetPasscode) {
+      // Correct!
+      initAudio();
+      playChime([523.25, 659.25, 783.99, 1046.5, 1318.51]);
+      triggerConfetti();
+      showIntroScreen(5);
+
+      setTimeout(() => {
+        if (introOverlay) {
+          introOverlay.classList.add('fade-out');
+          setTimeout(() => {
+            introOverlay.classList.add('hidden');
+          }, 1200);
+        }
+      }, 2500);
+    } else {
+      // Incorrect!
+      initAudio();
+      playPageFlip();
+      showIntroScreen(4);
+    }
+  }
+
+  // Check dev bypass
+  const urlParams = new URLSearchParams(window.location.search);
+  const isDevBypass = CONFIG.devBypass === true || urlParams.has('dev') || urlParams.has('bypass');
+
+  if (isDevBypass && introOverlay) {
+    introOverlay.classList.add('hidden');
+  } else {
+    updateDots();
+
+    if (introYesBtn) {
+      introYesBtn.addEventListener('click', () => {
+        initAudio();
+        playChime([659.25, 880.0]);
+        showIntroScreen(3);
+      });
+    }
+
+    if (introNoBtn) {
+      introNoBtn.addEventListener('click', () => {
+        initAudio();
+        showIntroScreen(2);
+      });
+    }
+
+    if (introGoBackBtn) {
+      introGoBackBtn.addEventListener('click', () => {
+        initAudio();
+        showIntroScreen(1);
+      });
+    }
+
+    if (introRetryBtn) {
+      introRetryBtn.addEventListener('click', () => {
+        initAudio();
+        enteredCode = '';
+        updateDots();
+        showIntroScreen(3);
+      });
+    }
+
+    keypadBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        initAudio();
+        playPageFlip();
+        btn.classList.add('pressed');
+        setTimeout(() => btn.classList.remove('pressed'), 150);
+
+        const key = btn.getAttribute('data-key');
+        if (enteredCode.length < codeLength) {
+          enteredCode += key;
+          updateDots();
+          if (enteredCode.length === targetPasscode.length) {
+            setTimeout(checkPassword, 250);
+          }
+        }
+      });
+    });
+
+    if (keypadBackspace) {
+      keypadBackspace.addEventListener('click', () => {
+        initAudio();
+        playPageFlip();
+        if (enteredCode.length > 0) {
+          enteredCode = enteredCode.slice(0, -1);
+          updateDots();
+        }
+      });
+    }
+
+    if (keypadClear) {
+      keypadClear.addEventListener('click', () => {
+        initAudio();
+        playPageFlip();
+        enteredCode = '';
+        updateDots();
+      });
+    }
+
+    if (keypadSubmit) {
+      keypadSubmit.addEventListener('click', () => {
+        if (enteredCode.length > 0) {
+          checkPassword();
+        }
+      });
+    }
+
+    // Keyboard support for keypad
+    document.addEventListener('keydown', (e) => {
+      // Only capture if screen 3 is active
+      if (!introScreens[3] || !introScreens[3].classList.contains('active')) return;
+
+      if ((e.key >= '0' && e.key <= '9') || e.key === '*' || e.key === '#') {
+        if (enteredCode.length < codeLength) {
+          initAudio();
+          playPageFlip();
+          enteredCode += e.key;
+          updateDots();
+          if (enteredCode.length === targetPasscode.length) {
+            setTimeout(checkPassword, 250);
+          }
+        }
+      } else if (e.key === 'Backspace') {
+        if (enteredCode.length > 0) {
+          initAudio();
+          playPageFlip();
+          enteredCode = enteredCode.slice(0, -1);
+          updateDots();
+        }
+      } else if (e.key === 'Enter') {
+        if (enteredCode.length > 0) {
+          checkPassword();
+        }
+      }
+    });
+  }
+
+  /* ==========================================================================
      3. GRAND ENTRANCE CURTAIN LOGIC
      ========================================================================== */
   const enterWorldBtn = document.getElementById('enterWorldBtn');
