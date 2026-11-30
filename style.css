@@ -2319,6 +2319,20 @@ section {
   margin-top: 8px;
 }
 
+.intro-kitty-wrap {
+  margin: 4px auto 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.intro-kitty-img {
+  height: 95px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 16px rgba(255, 107, 157, 0.45));
+  animation: floatBounce 2.5s ease-in-out infinite;
+}
+
 .intro-question {
   font-family: var(--font-serif);
   font-size: clamp(18px, 4vw, 24px);
@@ -2373,6 +2387,20 @@ section {
 
 .intro-card-no {
   max-width: 420px;
+}
+
+.intro-angry-cat-wrap {
+  margin: 5px auto 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.intro-angry-cat-img {
+  height: 120px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(255, 51, 119, 0.6));
+  animation: introShake 0.7s ease-in-out infinite alternate;
 }
 
 .intro-no-emoji {
