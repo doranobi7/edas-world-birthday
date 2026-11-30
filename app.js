@@ -898,7 +898,7 @@
           <div class="page-number">16</div>
         </div>
       `
-    }    }
+    }
   ];
 
   let currentMagPage = 0;
