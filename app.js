@@ -569,6 +569,7 @@
             <li>✦ <strong>04:</strong> Photo Diary & Moments</li>
             <li>✦ <strong>06:</strong> Scrapbook Memories</li>
             <li>✦ <strong>08:</strong> A Personal Letter From Me</li>
+            <li>✦ <strong>10:</strong> Banter: "You Handled Me" 🐱♡</li>
             <li>✦ <strong>12:</strong> Special Feature: Her Art & Lily Flowers 🌷</li>
             <li>✦ <strong>14:</strong> One Final Birthday Surprise 🎁</li>
           </ul>
@@ -741,25 +742,41 @@
         </div>
       `
     },
-    // Page 10: The Fun Edition
+    // Page 10: The Fun Edition & "You Handled Me"
     {
       type: 'editorial',
       html: `
         <div>
-          <span class="section-tag" style="font-size:11px;">Comedy & Banter</span>
-          <h2 style="font-family:var(--font-serif); font-size:25px; color:var(--bg-rose-dark); margin:8px 0;">The Fun Edition</h2>
-          <div style="background:#fff2f5; border-radius:10px; padding:16px; margin-top:12px;">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <img src="images/art/eda-drawing-pouty-cat.jpg" style="width:75px; height:75px; object-fit:cover; border-radius:50%; border:2px solid var(--rose-accent);" alt="Pouty Cat">
-              <div>
-                <h4 style="font-family:var(--font-serif); font-size:16px; color:var(--bg-rose);">The Official Bugu Mood Scale:</h4>
-                <p style="font-size:13px; color:var(--ink-light);">1. Sleepy 😴 · 2. Hungry 🍟 · 3. Angy Cat 😾 · 4. Precious Angel 👼</p>
-              </div>
+          <span class="section-tag" style="font-size:11px;">Banter & Gratitude ♡</span>
+          <h2 style="font-family:var(--font-serif); font-size:24px; color:var(--bg-rose-dark); margin:6px 0;">"You Handled Me" ♡</h2>
+          
+          <!-- 3 Cute Cat Stickers Row -->
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:14px 0;">
+            <div style="background:#fff; border-radius:10px; padding:6px; box-shadow:0 4px 12px rgba(0,0,0,0.08); text-align:center; cursor:pointer;" onclick="window.openLightbox('images/cats/cat-shy.png', 'Me being stupid 🥺')">
+              <img src="images/cats/cat-shy.png" style="width:100%; height:85px; object-fit:contain; border-radius:6px;" alt="Me">
+              <span style="font-family:var(--font-hand); font-size:13px; font-weight:700; color:var(--rose-accent); display:block; margin-top:4px;">Me stupid 🥺</span>
+            </div>
+            <div style="background:#fff; border-radius:10px; padding:6px; box-shadow:0 4px 12px rgba(0,0,0,0.08); text-align:center; cursor:pointer;" onclick="window.openLightbox('images/cats/cat-angy-bow.jpg', 'You getting mad at me 😾')">
+              <img src="images/cats/cat-angy-bow.jpg" style="width:100%; height:85px; object-fit:contain; border-radius:6px;" alt="You angry">
+              <span style="font-family:var(--font-hand); font-size:13px; font-weight:700; color:var(--rose-accent); display:block; margin-top:4px;">Angy Bugu 😾</span>
+            </div>
+            <div style="background:#fff; border-radius:10px; padding:6px; box-shadow:0 4px 12px rgba(0,0,0,0.08); text-align:center; cursor:pointer;" onclick="window.openLightbox('images/cats/cat-cool-sunglasses.jpg', 'Still cool as always 😎')">
+              <img src="images/cats/cat-cool-sunglasses.jpg" style="width:100%; height:85px; object-fit:contain; border-radius:6px;" alt="Cool Bugu">
+              <span style="font-family:var(--font-hand); font-size:13px; font-weight:700; color:var(--rose-accent); display:block; margin-top:4px;">Still cool 😎</span>
             </div>
           </div>
-          <div style="margin-top:18px; text-align:center;">
-            <img src="images/eda/eda-pixel-stickers.jpg" style="width:85%; height:160px; object-fit:cover; border-radius:8px; box-shadow:0 6px 16px rgba(0,0,0,0.15);" alt="Pixel Stickers" onclick="window.openLightbox('images/eda/eda-pixel-stickers.jpg', 'Sanrio Pixel Cutie')">
+
+          <!-- Heartfelt Note Card -->
+          <div style="background:#fff8f0; border:2px dashed #f3c77a; border-radius:12px; padding:16px 18px; margin-top:10px; box-shadow:0 6px 18px rgba(0,0,0,0.05); position:relative;">
+            <div style="position:absolute; top:-10px; right:15px; font-size:20px;">🎀</div>
+            <p style="font-family:var(--font-hand); font-size:21px; font-weight:700; color:var(--ink); line-height:1.5; margin-bottom:8px;">
+              "Yeah, maybe I'm stupid sometimes... but thank you for staying with me when no one else stayed."
+            </p>
+            <p style="font-family:var(--font-hand); font-size:19px; font-weight:600; color:var(--rose-accent); line-height:1.4;">
+              "You handled all my drama, my chaotic moods, and everything in between. Thank you for never giving up on me, Bugu. You're the absolute best! ♡"
+            </p>
           </div>
+
           <div class="page-number">10</div>
         </div>
       `
