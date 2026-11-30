@@ -569,9 +569,10 @@
             <li>✦ <strong>04:</strong> Photo Diary & Moments</li>
             <li>✦ <strong>06:</strong> Scrapbook Memories</li>
             <li>✦ <strong>08:</strong> A Personal Letter From Me</li>
-            <li>✦ <strong>10:</strong> Banter: "You Handled Me" 🐱♡</li>
-            <li>✦ <strong>12:</strong> Special Feature: Her Art & Lily Flowers 🌷</li>
-            <li>✦ <strong>14:</strong> One Final Birthday Surprise 🎁</li>
+            <li>✦ <strong>10:</strong> The Fun Edition (Bugu Mood Scale 👼)</li>
+            <li>✦ <strong>11:</strong> "You Handled Me" (Banter & Heart 🐱♡)</li>
+            <li>✦ <strong>13:</strong> Special Feature: Her Art & Lily Flowers 🌷</li>
+            <li>✦ <strong>15:</strong> One Final Birthday Surprise 🎁</li>
           </ul>
           <div class="page-number">02</div>
         </div>
@@ -742,7 +743,30 @@
         </div>
       `
     },
-    // Page 10: The Fun Edition & "You Handled Me"
+    // Page 10: The Fun Edition
+    {
+      type: 'editorial',
+      html: `
+        <div>
+          <span class="section-tag" style="font-size:11px;">Comedy & Banter</span>
+          <h2 style="font-family:var(--font-serif); font-size:25px; color:var(--bg-rose-dark); margin:8px 0;">The Fun Edition</h2>
+          <div style="background:#fff2f5; border-radius:10px; padding:16px; margin-top:12px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img src="images/art/eda-drawing-pouty-cat.jpg" style="width:75px; height:75px; object-fit:cover; border-radius:50%; border:2px solid var(--rose-accent);" alt="Pouty Cat">
+              <div>
+                <h4 style="font-family:var(--font-serif); font-size:16px; color:var(--bg-rose);">The Official Bugu Mood Scale:</h4>
+                <p style="font-size:13px; color:var(--ink-light);">1. Sleepy 😴 · 2. Hungry 🍟 · 3. Angy Cat 😾 · 4. Precious Angel 👼</p>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:18px; text-align:center;">
+            <img src="images/eda/eda-pixel-stickers.jpg" style="width:85%; height:160px; object-fit:cover; border-radius:8px; box-shadow:0 6px 16px rgba(0,0,0,0.15); cursor:pointer;" alt="Pixel Stickers" onclick="window.openLightbox('images/eda/eda-pixel-stickers.jpg', 'Sanrio Pixel Cutie')">
+          </div>
+          <div class="page-number">10</div>
+        </div>
+      `
+    },
+    // Page 11: "You Handled Me" ♡
     {
       type: 'editorial',
       html: `
@@ -777,11 +801,11 @@
             </p>
           </div>
 
-          <div class="page-number">10</div>
+          <div class="page-number">11</div>
         </div>
       `
     },
-    // Page 11: Little Things I Wish For You
+    // Page 12: Little Things I Wish For You
     {
       type: 'editorial',
       html: `
@@ -796,11 +820,11 @@
               </div>
             `).join('')}
           </div>
-          <div class="page-number">11</div>
+          <div class="page-number">12</div>
         </div>
       `
     },
-    // Page 12: Special Art Spread (Left Page: Featured Drawing)
+    // Page 13: Special Art Spread (Left Page: Featured Drawing)
     {
       type: 'art-left',
       html: `
@@ -814,11 +838,11 @@
           <p style="font-family:var(--font-editorial); font-style:italic; font-size:14px; color:var(--ink-light); margin-top:10px;">
             Fairy-tale moon home, mushroom towers, and a sleepy black cat. Pure creativity!
           </p>
-          <div class="page-number">12</div>
+          <div class="page-number">13</div>
         </div>
       `
     },
-    // Page 13: Special Art Spread (Right Page: Lily Appreciation)
+    // Page 14: Special Art Spread (Right Page: Lily Appreciation)
     {
       type: 'art-right',
       html: `
@@ -833,11 +857,11 @@
             Your artwork deserves to be appreciated. ♡"
           </p>
           <div style="font-family:var(--font-script); font-size:24px; color:var(--rose-accent);">Keep creating magic ✨</div>
-          <div class="page-number">13</div>
+          <div class="page-number">14</div>
         </div>
       `
     },
-    // Page 14: Special Surprise (Interactive Box)
+    // Page 15: Special Surprise (Interactive Box)
     {
       type: 'surprise',
       html: `
@@ -848,11 +872,11 @@
             The final chapter awaits below! A birthday cake with glowing candles and a grand card just for you.
           </p>
           <a href="#surprise" class="mag-btn" style="text-decoration:none;">Unwrap Surprise ➔</a>
-          <div class="page-number" style="color:var(--gold);">14</div>
+          <div class="page-number">15</div>
         </div>
       `
     },
-    // Page 15: Back Cover
+    // Page 16: Back Cover
     {
       type: 'back-cover',
       html: `
@@ -871,10 +895,10 @@
             <span>Vol. 01 · Handcrafted with Love</span><br>
             <strong>Happy Birthday, Bugu ♡</strong>
           </div>
-          <div class="page-number">15</div>
+          <div class="page-number">16</div>
         </div>
       `
-    }
+    }    }
   ];
 
   let currentMagPage = 0;
