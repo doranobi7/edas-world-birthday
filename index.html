@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -178,6 +178,49 @@
       </button>
 
       <p class="entrance-hint">Tap above to unlock your birthday surprise ✨</p>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       1B. BIRTHDAY AGE ANIMATION & UNLOCK GATE (0 TO 30 -> 19)
+       ======================================================== -->
+  <div class="age-gate-overlay" id="ageGateOverlay" aria-hidden="true">
+    <div class="age-gate-decorations" aria-hidden="true">
+      <span class="intro-deco deco-heart deco-1">♡</span>
+      <span class="intro-deco deco-star deco-3">✨</span>
+      <span class="intro-deco deco-flower deco-4">🌸</span>
+      <span class="intro-deco deco-heart deco-5">💖</span>
+      <span class="intro-deco deco-star deco-6">👑</span>
+    </div>
+
+    <div class="age-gate-card" id="ageGateCard">
+      <div class="entrance-badge age-gate-badge">
+        <span>🎂</span>
+        <span>Chapter Unlocked · Guess Her Age (0 – 30)</span>
+        <span>✨</span>
+      </div>
+
+      <h2 class="age-gate-title">How Old Is Our Birthday Princess? ♡</h2>
+      <p class="age-gate-subtitle">Tap the right age between <strong>0</strong> and <strong>30</strong> to unlock the next chapter!</p>
+
+      <div class="age-counter-stage">
+        <div class="age-counter-ring" id="ageCounterRing">
+          <div class="age-counter-halo"></div>
+          <div class="age-counter-value" id="ageCounterValue">00</div>
+          <span class="age-counter-unit" id="ageCounterUnit">YEARS YOUNG</span>
+        </div>
+      </div>
+
+      <p class="age-gate-feedback" id="ageGateFeedback">Choose Edaa's true age below to open her world ✨</p>
+
+      <div class="age-number-grid" id="ageNumberGrid" role="group" aria-label="Select age from 0 to 30">
+        <!-- Populated 0 to 30 via app.js -->
+      </div>
+
+      <button type="button" class="enter-world-btn age-continue-btn" id="ageContinueBtn">
+        <span>ENTER YOUR BIRTHDAY WORLD ♡</span>
+        <span>→</span>
+      </button>
     </div>
   </div>
 
@@ -741,7 +784,7 @@
   </audio>
 
   <!-- Scripts -->
-  <script src="config.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="config.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

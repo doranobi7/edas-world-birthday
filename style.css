@@ -262,6 +262,265 @@ body {
 }
 
 /* ==========================================================================
+   1B. BIRTHDAY AGE ANIMATION & UNLOCK GATE (0 TO 30 -> 19)
+   ========================================================================== */
+.age-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 8900;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 16px;
+  overflow-y: auto;
+  background: radial-gradient(circle at 50% 35%, #4a0d24 0%, #240511 58%, #130208 100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
+}
+
+.age-gate-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.age-gate-overlay.unlocked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.age-gate-decorations {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.age-gate-card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 620px);
+  margin: auto;
+  padding: 24px 26px 22px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(58, 12, 29, 0.88) 0%, rgba(28, 5, 14, 0.94) 100%);
+  border: 1.5px solid rgba(243, 199, 122, 0.42);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 42px rgba(255, 77, 121, 0.25);
+  backdrop-filter: blur(14px);
+  text-align: center;
+  transform: scale(0.95) translateY(14px);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+}
+
+.age-gate-overlay.active .age-gate-card {
+  transform: scale(1) translateY(0);
+}
+
+.age-gate-card.shake {
+  animation: ageGateShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.age-gate-card.celebrating {
+  border-color: var(--gold);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75), 0 0 55px rgba(243, 199, 122, 0.45);
+}
+
+@keyframes ageGateShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-9px); }
+  40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.age-gate-badge {
+  margin-bottom: 14px;
+}
+
+.age-gate-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 4vw, 2.2rem);
+  font-weight: 800;
+  color: #fff8f0;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.age-gate-subtitle {
+  font-size: 0.95rem;
+  color: var(--pink-soft);
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+.age-counter-stage {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.age-counter-ring {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #7d1238 0%, #3a0719 72%);
+  border: 2.5px solid var(--gold);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 77, 121, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.age-counter-ring.ticking {
+  transform: scale(1.06);
+}
+
+.age-counter-ring.unlocked {
+  transform: scale(1.12);
+  background: radial-gradient(circle at 35% 30%, #ff4d79 0%, #9b133e 65%, #4a0c24 100%);
+  box-shadow: 0 16px 45px rgba(255, 77, 121, 0.55), 0 0 42px rgba(243, 199, 122, 0.72);
+  animation: ageUnlockPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes ageUnlockPulse {
+  0%, 100% { transform: scale(1.1); }
+  50% { transform: scale(1.16); }
+}
+
+.age-counter-halo {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px dashed rgba(243, 199, 122, 0.65);
+  animation: spinSlow 12s linear infinite;
+  pointer-events: none;
+}
+
+.age-counter-value {
+  font-family: var(--font-serif);
+  font-size: 3.1rem;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, #ffffff 0%, #ffe6ef 45%, #f3c77a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+}
+
+.age-counter-unit {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--gold);
+  margin-top: 4px;
+}
+
+.age-gate-feedback {
+  min-height: 24px;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--gold-glow);
+  margin-bottom: 16px;
+}
+
+.age-gate-feedback.error {
+  color: #ff9eb8;
+}
+
+.age-gate-feedback.success {
+  color: #ffe39b;
+  font-weight: 700;
+}
+
+.age-number-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.age-num-btn {
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid rgba(243, 199, 122, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff5f8;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.age-num-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 77, 121, 0.28);
+  border-color: var(--pink-glow);
+}
+
+.age-num-btn.active {
+  background: linear-gradient(135deg, #c2305f, #ff4d79);
+  border-color: var(--gold);
+  box-shadow: 0 4px 16px rgba(255, 77, 121, 0.5);
+  transform: scale(1.06);
+}
+
+.age-num-btn.wrong {
+  background: rgba(255, 92, 130, 0.18);
+  border-color: rgba(255, 130, 160, 0.45);
+  color: rgba(255, 224, 232, 0.55);
+}
+
+.age-num-btn.correct {
+  background: linear-gradient(135deg, #e5b972, #ff4d79);
+  border-color: #fff8f0;
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(243, 199, 122, 0.8);
+  transform: scale(1.1);
+}
+
+.age-continue-btn {
+  display: none;
+  margin: 22px auto 0;
+  padding: 13px 28px;
+}
+
+.age-continue-btn.visible {
+  display: inline-flex;
+  animation: fadeInPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (max-width: 560px) {
+  .age-gate-card {
+    padding: 24px 16px 22px;
+  }
+  .age-counter-ring {
+    width: 112px;
+    height: 112px;
+  }
+  .age-counter-value {
+    font-size: 2.5rem;
+  }
+  .age-number-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .age-num-btn {
+    height: 40px;
+    font-size: 0.92rem;
+  }
+}
+
+/* ==========================================================================
    2. TOP NAVIGATION BAR & AUDIO CONTROLS
    ========================================================================== */
 .site-header {

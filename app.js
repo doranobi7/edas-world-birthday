@@ -477,24 +477,175 @@
   }
 
   /* ==========================================================================
-     3. GRAND ENTRANCE CURTAIN LOGIC
+     3. GRAND ENTRANCE CURTAIN & 0-30 AGE UNLOCK GATE (RIGHT AGE: 19)
      ========================================================================== */
   const enterWorldBtn = document.getElementById('enterWorldBtn');
   const curtainStage = document.getElementById('curtainStage');
+  const ageGateOverlay = document.getElementById('ageGateOverlay');
+  const ageGateCard = document.getElementById('ageGateCard');
+  const ageCounterRing = document.getElementById('ageCounterRing');
+  const ageCounterValue = document.getElementById('ageCounterValue');
+  const ageCounterUnit = document.getElementById('ageCounterUnit');
+  const ageGateFeedback = document.getElementById('ageGateFeedback');
+  const ageNumberGrid = document.getElementById('ageNumberGrid');
+  const ageContinueBtn = document.getElementById('ageContinueBtn');
 
-  function openCurtains() {
-    initAudio();
-    playChime([523.25, 659.25, 783.99, 1046.5]);
-    triggerConfetti();
-    if (curtainStage) {
-      curtainStage.classList.add('opened');
+  const targetAge = Number(CONFIG.birthdayAge ?? 19);
+  const ageMin = Number(CONFIG.ageRange?.min ?? 0);
+  const ageMax = Number(CONFIG.ageRange?.max ?? 30);
+
+  let currentDisplayAge = ageMin;
+  let ageAnimTimer = null;
+  let ageUnlockTimer = null;
+  let isAgeUnlocked = false;
+  let hasUserPickedAge = false;
+  let isCurtainsOpened = false;
+
+  function formatAgeNum(n) {
+    return n < 10 ? `0${n}` : `${n}`;
+  }
+
+  function animateCounterTo(target, durationMs, onComplete) {
+    if (ageAnimTimer) {
+      clearInterval(ageAnimTimer);
+      ageAnimTimer = null;
+    }
+    const start = currentDisplayAge;
+    const diff = target - start;
+    if (diff === 0) {
+      if (ageCounterValue) ageCounterValue.textContent = formatAgeNum(target);
+      if (onComplete) onComplete();
+      return;
     }
 
+    const totalSteps = Math.abs(diff);
+    const stepDelay = Math.max(14, Math.min(34, Math.floor(durationMs / totalSteps)));
+    const direction = diff > 0 ? 1 : -1;
+
+    if (ageCounterRing) ageCounterRing.classList.add('ticking');
+
+    ageAnimTimer = setInterval(() => {
+      currentDisplayAge += direction;
+      if (ageCounterValue) ageCounterValue.textContent = formatAgeNum(currentDisplayAge);
+      if (currentDisplayAge === target) {
+        clearInterval(ageAnimTimer);
+        ageAnimTimer = null;
+        if (ageCounterRing) ageCounterRing.classList.remove('ticking');
+        if (onComplete) onComplete();
+      }
+    }, stepDelay);
+  }
+
+  function completeAgeUnlock() {
+    if (ageUnlockTimer) {
+      clearTimeout(ageUnlockTimer);
+      ageUnlockTimer = null;
+    }
+    if (ageGateOverlay) {
+      ageGateOverlay.classList.add('unlocked');
+      ageGateOverlay.classList.remove('active');
+    }
     setTimeout(() => {
       if (!isMelodyPlaying) {
         toggleMelody();
       }
-    }, 1200);
+    }, 500);
+  }
+
+  function handleAgePick(age, btnEl) {
+    if (isAgeUnlocked) return;
+    hasUserPickedAge = true;
+    initAudio();
+    playPageFlip();
+
+    if (ageNumberGrid) {
+      ageNumberGrid.querySelectorAll('.age-num-btn').forEach(b => b.classList.remove('active'));
+    }
+    if (btnEl) btnEl.classList.add('active');
+
+    animateCounterTo(age, 420, () => {
+      if (age === targetAge) {
+        isAgeUnlocked = true;
+        playChime([523.25, 659.25, 783.99, 1046.5, 1318.51]);
+        triggerConfetti();
+        if (btnEl) btnEl.classList.add('correct');
+        if (ageCounterRing) ageCounterRing.classList.add('unlocked');
+        if (ageCounterUnit) ageCounterUnit.textContent = 'HAPPY 19TH ♡';
+        if (ageGateCard) ageGateCard.classList.add('celebrating');
+        if (ageGateFeedback) {
+          ageGateFeedback.className = 'age-gate-feedback success';
+          ageGateFeedback.textContent = `👑 Age ${targetAge} Unlocked! Happy ${targetAge}th Birthday, My Princess Bugu! 💖`;
+        }
+        if (ageContinueBtn) ageContinueBtn.classList.add('visible');
+
+        ageUnlockTimer = setTimeout(completeAgeUnlock, 2400);
+      } else {
+        if (btnEl) btnEl.classList.add('wrong');
+        if (ageGateCard) {
+          ageGateCard.classList.remove('shake');
+          void ageGateCard.offsetWidth;
+          ageGateCard.classList.add('shake');
+        }
+        if (ageGateFeedback) {
+          ageGateFeedback.className = 'age-gate-feedback error';
+          ageGateFeedback.textContent = age < targetAge
+            ? `Hehe not ${age}! Try a little higher, Bugu ✨`
+            : `Whoa not ${age}! 😂 Pick a younger age!`;
+        }
+      }
+    });
+  }
+
+  function initAgeGate() {
+    if (!ageNumberGrid || ageNumberGrid.children.length > 0) return;
+    for (let n = ageMin; n <= ageMax; n++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'age-num-btn';
+      btn.setAttribute('data-age', String(n));
+      btn.textContent = String(n);
+      btn.addEventListener('click', () => handleAgePick(n, btn));
+      ageNumberGrid.appendChild(btn);
+    }
+    if (ageContinueBtn) {
+      ageContinueBtn.addEventListener('click', completeAgeUnlock);
+    }
+  }
+
+  initAgeGate();
+
+  function openCurtains() {
+    if (isCurtainsOpened) return;
+    isCurtainsOpened = true;
+    initAudio();
+    playChime([523.25, 659.25, 783.99, 1046.5]);
+    triggerConfetti();
+
+    if (ageGateOverlay) {
+      ageGateOverlay.classList.add('active');
+      ageGateOverlay.setAttribute('aria-hidden', 'false');
+    }
+    if (curtainStage) {
+      curtainStage.classList.add('opened');
+    }
+
+    // Play sweeping 0 -> 30 -> 0 intro number animation as the curtains part
+    setTimeout(() => {
+      if (isAgeUnlocked || hasUserPickedAge) return;
+      currentDisplayAge = ageMin;
+      if (ageCounterValue) ageCounterValue.textContent = formatAgeNum(ageMin);
+      animateCounterTo(ageMax, 750, () => {
+        if (isAgeUnlocked || hasUserPickedAge) return;
+        setTimeout(() => {
+          if (isAgeUnlocked || hasUserPickedAge) return;
+          animateCounterTo(ageMin, 420, () => {
+            if (!isAgeUnlocked && !hasUserPickedAge && ageCounterValue) {
+              ageCounterValue.textContent = '?';
+            }
+          });
+        }, 160);
+      });
+    }, 350);
   }
 
   if (enterWorldBtn) {

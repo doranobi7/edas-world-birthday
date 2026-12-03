@@ -10,6 +10,8 @@ window.EDA_CONFIG = {
   // Set devBypass to true to skip the intro during development.
   // ============================================================
   passcode: "5122007",       // Password configured for Eda
+  birthdayAge: 19,           // Correct age that unlocks after the curtains open
+  ageRange: { min: 0, max: 30 },
   devBypass: false,           // Set to true to skip intro screens during development
   introPhoto: "images/eda/eda-blue-hoodie-2.jpg",  // Photo shown on intro screens
 
