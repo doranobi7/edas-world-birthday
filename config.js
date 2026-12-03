@@ -140,21 +140,35 @@ window.EDA_CONFIG = {
     { id: 8, src: "images/eda/eda-mirror-skirt-white.jpg", label: "Fairy Aesthetic", caption: "All-white tiered skirt perfection." }
   ],
 
-  // Personal Letter (Fully Editable!)
+  // Personal Letter (Complete Verbatim Birthday Letter from Utsav / Dodo to Edaa)
   letter: {
-    teaser: "Someone has something to tell you...",
-    salutation: "To My Dearest Eda (My Favorite Human, Bugu) ♡",
+    crest: "💌 Special Birthday Letter",
+    title: "To My Edaa, My Little Home ♡",
+    teaser: "Someone has something straight from the heart to tell you...",
+    salutation: "Dear Edaa,",
+    highlightQuote: "Some people feel like friends, some feel like family, and some feel like home. You're all three to me.",
     paragraphs: [
-      "Happy, happy Birthday! 🎉✨",
-      "Today is officially my favorite day on the calendar, because on this day, someone incredibly rare, kind, funny, deeply creative, and utterly irreplaceable came into this world.",
-      "You already know how much you mean to me. Even with our quiet unspoken rhythm, I wanted today to be the one day where I say it without holding back: having you in my life has made everything brighter, softer, and so much more meaningful.",
-      "Thank you for being my go-to person. Thank you for your silly texts, for your adorable drawings, for sharing your thoughts, and for giving me a space where I can always be myself. You have this rare warmth that makes people feel seen, and I never take a single moment of our bond for granted.",
-      "As you step into this new year of your life, I hope the universe showers you with boundless happiness, genuine peace, endless inspiration for your art, delicious food, and all the sweet surprises you secretly wish for.",
-      "Never stop being the bright, thoughtful, uniquely wonderful person you are. The world is a much better place with you in it."
+      "Happy Birthday, Bugu! ❤️",
+      "I honestly don't know how to put everything I feel into words, but I'll try because you deserve a letter that comes straight from my heart.",
+      "You know, it's strange how someone who was once just a stranger can slowly become such an important part of your life. Somewhere along the way, you became more than just a friend to me. You became my family, my little home, and one of those rare people around whom I can feel safe being myself.",
+      "And now you've given me another nickname, Dodo. 😂❤️ I don't know how you come up with these names, but I think I'll always remember that little moment when you decided to call me that.",
+      "I know I'm not always easy to handle. Sometimes I annoy you, do stupid things, act silly, overthink everything, and probably test your patience more than I should. And yes, I still remember September 27, 2026. We had our difficult moment, you blocked me, and later we talked, I apologised, and you gave our friendship another chance. I'm grateful we found our way back to each other.",
+      "Thank you for staying, for being patient with my silly side, and for accepting me even when I'm being a little too much.",
+      "But there's something I want you to know.",
+      "Whenever you share your problems, your worries, or even the little things happening in your life with me, it genuinely makes me happy. Not because you're going through something difficult, but because you trust me enough to let me into that part of your world. I never want you to feel that you have to pretend everything is okay around me. You can be yourself. You can talk, complain, share, laugh, or simply be quiet.",
+      "I hope I can be that safe person for you, too.",
+      "I love how talented you are, how creative your mind is, and how your drawings carry something special. You're still my favourite artist, and I hope you never stop creating beautiful things. Please keep believing in yourself, even on days when you doubt your abilities.",
+      "And Edaa, I want you to know that you matter to me. A lot. I like having you in my life, and I'm genuinely grateful that I get to call you my bestie.",
+      "Distance might keep us in different places, but it doesn't make the friendship any less meaningful.",
+      "For your birthday, I wish you happiness that stays, people who understand you, dreams that come true, and countless reasons to smile. I hope this year is gentle with you and brings you everything your heart has been waiting for.",
+      "And one last thing...",
+      "If you ever wonder what place you have in my life, remember this:",
+      "Some people feel like friends, some feel like family, and some feel like home. You're all three to me.",
+      "Happy Birthday, my Edaa. Keep shining, keep drawing, keep being your wonderfully weird self."
     ],
-    closing: "With all my fondness, admiration, and care,",
-    signature: "Always your bestie & biggest fan ♡",
-    ps: "P.S. Scroll down, because I wrote 100 little secrets and reasons just for you!"
+    closing: "From your Dodo,",
+    signature: "Utsav ♡",
+    subSignature: "Your Dodo ♡"
   },
 
   // Phone Chat Messages (Editable!)

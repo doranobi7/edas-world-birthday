@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -477,35 +477,97 @@
   </section>
 
   <!-- ==========================================================================
-       9. PERSONAL LETTER EXPERIENCE (3D UNWRAPPING ENVELOPE)
+       9. PERSONAL LETTER EXPERIENCE (HANDWRITTEN LILY STATIONERY & ENVELOPE)
        ========================================================================== -->
   <section id="letters" class="letter-section">
+    <div class="letter-petals" id="letterPetals" aria-hidden="true"></div>
+
     <div class="section-header">
       <span class="section-tag">From My Heart</span>
       <h2 class="section-title">A Letter <span>Just For You ♡</span></h2>
-      <p class="section-subtitle">Tap the sealed wax envelope to read what I've been wanting to tell you.</p>
+      <p class="section-subtitle">Tap the wax seal on the envelope to unwrap a letter written just for my Edaa.</p>
     </div>
 
-    <div class="envelope-wrapper">
-      <div class="letter-prompt">"Someone has something to tell you..."</div>
+    <div class="envelope-stage" id="envelopeStage">
+      <div class="letter-prompt" id="letterPrompt">"Tap the glowing wax seal 💖 to open your birthday letter"</div>
 
-      <!-- Interactive Sealed Envelope -->
-      <div class="envelope-card" id="envelopeCard">
-        <div class="envelope-flap"></div>
-        <div class="wax-seal-btn" id="waxSealBtn">E ♡</div>
+      <!-- Interactive Blush-Cream Sealed Envelope -->
+      <div class="envelope-3d" id="envelopeCard" role="button" tabindex="0" aria-label="Open birthday letter envelope">
+        <div class="env-back"></div>
+
+        <!-- Preview Sheet tucked inside pocket (rises on open) -->
+        <div class="env-letter-peek" aria-hidden="true">
+          <div class="env-peek-inner">
+            <span class="env-peek-tag">To My Edaa, My Little Home ♡</span>
+            <p class="env-peek-line">Dear Edaa, Happy Birthday, Bugu! ❤️ ...</p>
+          </div>
+          <img src="images/decorations/lily-letter.jpg" alt="" class="env-peek-lily">
+        </div>
+
+        <div class="env-pocket-left"></div>
+        <div class="env-pocket-right"></div>
+        <div class="env-front"></div>
+        <div class="env-flap" id="envFlap"></div>
+
+        <div class="env-address-tag" aria-hidden="true">
+          <span class="env-to-label">For My Little Home</span>
+          <span class="env-to-name">Edaa (Bugu) ♡</span>
+        </div>
+
+        <button type="button" class="wax-seal-btn env-wax-seal" id="waxSealBtn" aria-label="Break wax seal and read letter">
+          <span>💖</span>
+        </button>
       </div>
 
-      <!-- The Unfolded Letter Paper -->
-      <div class="unfolded-letter" id="unfoldedLetter">
-        <h3 class="letter-salutation" id="letterSalutation">To My Dearest Eda (Bugu) ♡</h3>
-        <div class="letter-body" id="letterBody">
-          <!-- Injected from config.js -->
+      <!-- The Complete Unfolded Physical Stationery Paper -->
+      <article class="unfolded-letter" id="unfoldedLetter" aria-live="polite">
+        <div class="letter-paper-frame">
+          <header class="letter-paper-header">
+            <div class="letter-header-text">
+              <div class="letter-crest" id="letterCrest">💌 Special Birthday Letter</div>
+              <h3 class="letter-title" id="letterTitle">To My Edaa, My Little Home ♡</h3>
+              <p class="letter-salutation" id="letterSalutation">Dear Edaa,</p>
+            </div>
+            <figure class="letter-lily-ornament">
+              <img src="images/decorations/lily-letter.jpg" alt="Pink lily flower pressed on cream stationery" loading="lazy">
+            </figure>
+          </header>
+
+          <div class="letter-divider" aria-hidden="true">
+            <span></span><i>❀</i><span></span>
+          </div>
+
+          <div class="letter-body" id="letterBody">
+            <!-- Injected verbatim from config.js -->
+          </div>
+
+          <footer class="letter-closing-wrap">
+            <div class="letter-floral-sprig" aria-hidden="true">
+              <svg viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 34C28 28 48 26 70 16C84 10 98 8 112 10" stroke="#c9707d" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M44 26C36 16 26 14 18 18C26 24 34 28 44 26Z" fill="#f9d4dc" stroke="#c9707d" stroke-width="1.1"/>
+                <path d="M72 15C68 5 78 2 88 8C83 14 78 16 72 15Z" fill="#f5b8c7" stroke="#b9566b" stroke-width="1.1"/>
+                <path d="M88 12C96 4 108 6 112 14C102 18 93 17 88 12Z" fill="#fde3e9" stroke="#c9707d" stroke-width="1.1"/>
+                <circle cx="90" cy="12" r="2.2" fill="#e5b972"/>
+              </svg>
+            </div>
+            <div class="letter-closing">
+              <p id="letterClosing">From your Dodo,</p>
+              <div class="letter-sig" id="letterSignature">Utsav ♡</div>
+              <div class="letter-subsig" id="letterSubSignature">Your Dodo ♡</div>
+            </div>
+          </footer>
+
+          <div class="letter-actions">
+            <button type="button" class="hug-btn" id="virtualHugBtn">
+              <span>🤗 Send Virtual Hug</span>
+            </button>
+            <button type="button" class="refold-btn" id="refoldLetterBtn">
+              <span>✉️ Fold Envelope</span>
+            </button>
+          </div>
         </div>
-        <div class="letter-closing">
-          <p id="letterClosing">With all my fondness,</p>
-          <div class="letter-sig" id="letterSignature">Always your bestie ♡</div>
-        </div>
-      </div>
+      </article>
     </div>
   </section>
 
@@ -679,7 +741,7 @@
   </audio>
 
   <!-- Scripts -->
-  <script src="config.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="config.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

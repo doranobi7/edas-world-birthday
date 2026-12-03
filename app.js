@@ -1234,40 +1234,111 @@
   renderGallery();
 
   /* ==========================================================================
-     10. PERSONAL LETTER EXPERIENCE (UNWRAPPING ENVELOPE)
+     10. PERSONAL LETTER EXPERIENCE (BLUSH ENVELOPE & COMPLETE LETTER REVEAL)
      ========================================================================== */
   const envelopeCard = document.getElementById('envelopeCard');
   const waxSealBtn = document.getElementById('waxSealBtn');
   const unfoldedLetter = document.getElementById('unfoldedLetter');
+  const letterCrest = document.getElementById('letterCrest');
+  const letterTitle = document.getElementById('letterTitle');
   const letterBody = document.getElementById('letterBody');
   const letterSalutation = document.getElementById('letterSalutation');
   const letterClosing = document.getElementById('letterClosing');
   const letterSignature = document.getElementById('letterSignature');
+  const letterSubSignature = document.getElementById('letterSubSignature');
+  const letterPrompt = document.getElementById('letterPrompt');
+  const virtualHugBtn = document.getElementById('virtualHugBtn');
+  const refoldLetterBtn = document.getElementById('refoldLetterBtn');
+  const letterPetalsContainer = document.getElementById('letterPetals');
+
+  if (letterPetalsContainer && !letterPetalsContainer.children.length) {
+    for (let i = 0; i < 14; i++) {
+      const petal = document.createElement('span');
+      petal.className = 'letter-petal';
+      petal.style.left = `${(i * 7.2 + (i % 3) * 2.1).toFixed(1)}%`;
+      petal.style.animationDuration = `${11 + (i % 5) * 2.4}s`;
+      petal.style.animationDelay = `${-(i * 1.3)}s`;
+      petal.style.setProperty('--petal-drift', `${(i % 2 === 0 ? 1 : -1) * (25 + (i % 4) * 14)}px`);
+      letterPetalsContainer.appendChild(petal);
+    }
+  }
+
+  function escapeLetterHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
   if (CONFIG.letter) {
+    if (letterCrest && CONFIG.letter.crest) letterCrest.textContent = CONFIG.letter.crest;
+    if (letterTitle && CONFIG.letter.title) letterTitle.textContent = CONFIG.letter.title;
     if (letterSalutation) letterSalutation.textContent = CONFIG.letter.salutation;
     if (letterBody) {
-      letterBody.innerHTML = (CONFIG.letter.paragraphs || []).map(p => `<p>${p}</p>`).join('');
+      const quoteText = CONFIG.letter.highlightQuote || '';
+      letterBody.innerHTML = (CONFIG.letter.paragraphs || [])
+        .map(p => {
+          const isQuote = quoteText && p.trim() === quoteText.trim();
+          return `<p${isQuote ? ' class="letter-quote-card"' : ''}>${escapeLetterHtml(p)}</p>`;
+        })
+        .join('');
     }
     if (letterClosing) letterClosing.textContent = CONFIG.letter.closing;
     if (letterSignature) letterSignature.textContent = CONFIG.letter.signature;
+    if (letterSubSignature && CONFIG.letter.subSignature) {
+      letterSubSignature.textContent = CONFIG.letter.subSignature;
+    }
   }
 
-  function openEnvelope() {
+  let isLetterOpened = false;
+
+  function openEnvelope(e) {
+    if (e) e.stopPropagation();
+    if (isLetterOpened) return;
+    isLetterOpened = true;
     initAudio();
     playChime();
     triggerConfetti();
     if (envelopeCard) envelopeCard.classList.add('open');
+    if (letterPrompt) letterPrompt.textContent = 'Opening your letter... 💌';
     setTimeout(() => {
       if (unfoldedLetter) {
         unfoldedLetter.classList.add('show');
-        unfoldedLetter.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (letterPrompt) letterPrompt.textContent = 'Happy Birthday, Edaa ♡ Read every word from my heart';
+        unfoldedLetter.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-    }, 600);
+    }, 620);
   }
 
-  if (envelopeCard) envelopeCard.addEventListener('click', openEnvelope);
+  function closeEnvelope() {
+    isLetterOpened = false;
+    if (unfoldedLetter) unfoldedLetter.classList.remove('show');
+    if (envelopeCard) envelopeCard.classList.remove('open');
+    if (letterPrompt) letterPrompt.textContent = '"Tap the glowing wax seal 💖 to open your birthday letter"';
+    if (envelopeCard) envelopeCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  if (envelopeCard) {
+    envelopeCard.addEventListener('click', openEnvelope);
+    envelopeCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope(e);
+      }
+    });
+  }
   if (waxSealBtn) waxSealBtn.addEventListener('click', openEnvelope);
+  if (refoldLetterBtn) refoldLetterBtn.addEventListener('click', closeEnvelope);
+  if (virtualHugBtn) {
+    virtualHugBtn.addEventListener('click', () => {
+      initAudio();
+      playChime();
+      triggerConfetti();
+      virtualHugBtn.classList.add('hug-sent');
+      virtualHugBtn.innerHTML = '<span>💖 Giant Hug Delivered to Dodo! 🥰</span>';
+    });
+  }
 
   /* ==========================================================================
      11. SMARTPHONE CHAT EXPERIENCE (LATE NIGHT TEXTS)
